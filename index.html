@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Professional Love</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 30% 30%, #0a0a0a, #000);
+}
+
+/* طبقة القلوب */
+.canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* القلب SVG */
+.heart {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  opacity: 0.08;
+  animation: float linear infinite;
+}
+
+/* حركة احترافية */
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0.9);
+  }
+  100% {
+    transform: translateY(-20vh) scale(1.2);
+  }
+}
+
+/* النص (glass effect) */
+.center {
+  position: relative;
+  z-index: 2;
+  padding: 25px 50px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+h1 {
+  color: #fff;
+  font-size: 48px;
+  letter-spacing: 3px;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="canvas" id="canvas"></div>
+
+<div class="center">
+  <h1>hey nony love you</h1>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+
+// SVG قلب احترافي
+const heartSVG = `
+<svg viewBox="0 0 24 24" fill="none">
+<path d="M12 21s-6-4.35-9-8.5C-1 6 3 2 7 4c2 1 3 3 5 3s3-2 5-3c4-2 8 2 4 8.5C18 16.65 12 21 12 21z"
+fill="url(#grad)"/>
+<defs>
+<linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#00ccff"/>
+<stop offset="100%" stop-color="#0066ff"/>
+</linearGradient>
+</defs>
+</svg>
+`;
+
+// إنشاء قلوب
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.innerHTML = heartSVG;
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 10 + 10) + "s";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+
+  canvas.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
